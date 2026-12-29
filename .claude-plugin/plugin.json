@@ -1,0 +1,12 @@
+{
+  "name": "event-marketing-manager-agent",
+  "description": "Runs the marketing for an in-person event from invite to follow-up, then reuses the kit for the next city. Use it to plan a print set, an RSVP page, a one-pager, a stage deck from a run-of-show sheet, permanent QR links and a post-event brief.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "homepage": "https://github.com/bhaweshtibrewal/event-marketing-manager-agent",
+  "repository": "https://github.com/bhaweshtibrewal/event-marketing-manager-agent",
+  "license": "Apache-2.0",
+  "keywords": ["marketing", "agent skill", "xtarvrse"]
+}

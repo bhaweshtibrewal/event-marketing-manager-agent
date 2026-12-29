@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "Event Marketing Manager Agent"
+abstract: "Event Marketing Manager Agent is a free, open-source AI agent skill. It runs the marketing for an in-person event from invite to follow-up, then reuses the kit for the next city."
+authors:
+  - given-names: "Bhawesh"
+    family-names: "Tibrewal"
+repository-code: "https://github.com/bhaweshtibrewal/event-marketing-manager-agent"
+url: "https://github.com/bhaweshtibrewal/xtarvrse-skills"
+license: Apache-2.0
+version: "0.1.0"
+date-released: 2026-12-30
+keywords:
+  - "AI event marketing manager"
+  - "event invite and RSVP page"
+  - "event print set"
+  - "run of show deck"
+  - "event follow-up"
+  - "event one-pager"
+  - "multi-city event kit"
+  - "AI agent skill"
+  - "Agent Skills format"
+  - "Claude skill"
+  - "Claude Code skill"
+  - "ChatGPT skill"
+  - "Gemini skill"
+  - "Codex skill"
+  - "AGENTS.md"
