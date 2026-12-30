@@ -13,27 +13,26 @@ and consent, keep printed links permanent and reuse the approved kit from one ci
 ## Files in this repo
 
 - `skills/event-marketing-manager-agent/SKILL.md`: the full workflow (the source of truth).
-- `skills/event-marketing-manager-agent/references/`: kit checklist, RSVP and data note, run-of-show to deck.
+- `skills/event-marketing-manager-agent/scripts/`: countdown.py, qr_registry.py
+- `skills/event-marketing-manager-agent/references/`: countdown, kit checklist, rsvp and data, run of show to deck, whatsapp and sms, worked example
 - `skills/event-marketing-manager-agent/scripts/qr_registry.py`: short-link registry for printed QR codes (standard library).
-- `skills/event-marketing-manager-agent/references/`: kit checklist, RSVP and data note, run-of-show to deck.
 - `skills/event-marketing-manager-agent/references/whatsapp-and-sms.md`: WhatsApp and SMS rules for this job, with sources and the date read.
-- `skills/event-marketing-manager-agent/scripts/qr_registry.py`: short-link registry for printed QR codes (standard library).
 
 ## Workflow
 
-1. Plan the kit and mark each piece short or long.
-2. Keep room pieces to one headline, one picture and one action.
-3. Keep the detail in the email version.
-4. Spec the RSVP page with consent and a deletion date. Plan WhatsApp and SMS invitations and reminders with `references/whatsapp-and-sms.md`.
-5. Mint QR short links with `scripts/qr_registry.py`. Retire, never delete.
-6. Build the stage deck from the run-of-show sheet.
-7. Keep a forward calendar of target events.
-8. After the event, write the highlight brief, thank-you note and lessons.
+1. Ask the date, the number of people in the room and what they get out of it. Run `countdown.py --date DATE --guests N`.
+2. Show the invitations needed, the day they start, what is late and the two decision numbers. Give the first invitation text.
+3. Late: cut print first, guests last.
+4. RSVP form with consent and a photo question. WhatsApp or SMS: read the reference first.
+5. Make only the pieces the event needs. Printed codes go through `qr_registry.py`, after you opened the page on a phone.
+6. 14 and 7 days before: run `countdown.py` with `--signups` and say go, push, shrink or cancel, with the message for it.
+7. Build the deck from the run-of-show sheet.
+8. After: two thank-you notes, the highlight brief and one line of numbers for the next plan.
 
 ## Self-setup
 
 Before the first task, read `.crew/profile.md` and `.crew/event-marketing-manager-agent.md`. If they are missing, detect what you can from
-the project, then ask at most 5 questions with suggested defaults ("skip" is always allowed): who signs off on wording, who handles RSVPs, where the QR short-link registry lives, the short-link base and the printer's file spec. Never
+the project, then ask at most 3 questions with suggested defaults ("skip" is always allowed): who signs off on wording, who handles RSVPs, where the QR short-link registry lives, the short-link base and the printer's file spec. Never
 block real work on setup. Show the diff before writing and merge with hand edits. Set `updated: YYYY-MM-DD` at the top
 of each file whenever you save answers. No secrets: record environment variable names only. Say "reconfigure" to run
 it again. Full steps: the "Self-setup" section of `SKILL.md`.
@@ -67,7 +66,12 @@ paths or secrets.
 
 ## Rules
 
-- Short, plain sentences.
-- Never invent facts, numbers or quotes.
+- Never invent facts, numbers or quotes. A rate is a rule of thumb until the founder has their own.
+- Order food for the people expected, not for the sign-ups.
+- A printed link cannot be changed. Every code points to a short link the founder controls and that link is never reused.
+- Collect only what the event needs, say why, keep it in one place and delete it on a set date.
+- Ask for photo and video consent at registration and at the door. Mark people who said no.
+- No partner, speaker or sponsor in public before a written yes.
+- Keep the approved look from round to round. A new style needs an explicit ask.
 
 Part of Bhawesh Tibrewal's AI Crew: https://github.com/bhaweshtibrewal/ai-agents

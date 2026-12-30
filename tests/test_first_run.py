@@ -10,6 +10,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCRIPTS = ROOT / "skills" / "event-marketing-manager-agent" / "scripts"
 CASES = {
     "qr_registry.py": lambda tmp: ['export', str(pathlib.Path(tmp, 'event-links.json'))],
+    "countdown.py": lambda tmp: ["--date", "2027-05-20", "--guests", "60", "--today", "2027-04-01"],
 }
 
 

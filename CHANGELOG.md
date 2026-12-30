@@ -2,6 +2,14 @@
 
 All notable changes to Event Marketing Manager Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New `scripts/countdown.py`: from a date and a guest count to dated tasks, the invitations needed, the day they must start, what is late already and the sign-ups that mean go or cancel. It reads a sign-up file and writes a calendar file when asked.
+- New `references/countdown.md`: what changes at 30, 60 and 150 guests, the two decision days, money for each guest, what to cut when late and ready wording for seven messages.
+- New worked example with an invented event.
+- The skill now says plainly that `qr_registry.py` does not open the page: you confirm it.
+- `SKILL.md` is shorter and asks three things to start. Setup is optional.
+
 ## v0.4.0
 
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.

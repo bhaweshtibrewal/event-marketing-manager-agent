@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/event-marketing-manager-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/event-marketing-manager-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,26 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **Event Marketing Manager Agent** is a free, open-source AI agent skill. It runs the marketing for an in-person event from invite to follow-up, then reuses the kit for the next city. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+<h3>Go, push, shrink or cancel</h3>
+
+Give it the date and how many people you want in the room. It gives back every task with its date, how many people to
+invite, the day you must start and what is late already. Two weeks before, it reads the sign-ups. A captured run on
+`examples/signups.csv` (invented):
+
+```text
+$ python3 countdown.py --date 2027-05-20 --guests 60 --today 2027-05-06 --signups signups.csv
+60 in the room needs 100 sign-ups (show rate 60%) and 286 invitations by hand (yes rate 35%).
+14 days to go. Left out: 2 cancelled; 1 signed up twice, counted once.
+24 sign-ups now. At this pace about 53 by the day and about 32 in the room.
+PUSH. You are 21 sign-ups behind for 60 guests. Or order for 32 and close half the room.
+
+$ python3 countdown.py --date 2027-05-20 --guests 60 --today 2027-05-13 --signups signups.csv
+60 in the room needs 100 sign-ups (show rate 60%) and 286 invitations by hand (yes rate 35%).
+7 days to go. Left out: 2 cancelled; 1 signed up twice, counted once.
+24 sign-ups now. At this pace about 37 by the day and about 22 in the room.
+UNDER YOUR MINIMUM of 30. Cancel or shrink today, before people travel.
+```
 
 <h3>No link until the page is live</h3>
 
@@ -52,7 +72,8 @@ The export shows each slug with its place and whether it is live or retired.
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-- Plans the whole kit with `references/kit-checklist.md`, marking each piece short (for the room) or long (for email).
+- Plans the event back from its date with `scripts/countdown.py` and `references/countdown.md`.
+- Plans the kit with `references/kit-checklist.md`, marking each piece short (for the room) or long (for email).
 - Keeps one approved look across rounds and cities.
 - Specs an RSVP page with a clear consent line, its own data store and a deletion date.
 - Mints short links for printed QR codes with `scripts/qr_registry.py`, which never hands out a slug twice.
@@ -70,6 +91,7 @@ wrapped. To repeat them:
 ```bash
 git clone https://github.com/bhaweshtibrewal/event-marketing-manager-agent
 cd event-marketing-manager-agent/examples
+python3 ../skills/event-marketing-manager-agent/scripts/countdown.py --date 2027-05-20 --guests 60 --today 2027-05-06 --signups signups.csv
 python3 ../skills/event-marketing-manager-agent/scripts/qr_registry.py mint registry.json pune-invite https://example.org/rsvp flyer
 python3 ../skills/event-marketing-manager-agent/scripts/qr_registry.py export registry.json
 python3 ../skills/event-marketing-manager-agent/scripts/qr_registry.py mint registry.json pune-invite https://example.org/rsvp-v2 flyer --exists
@@ -107,7 +129,7 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 ## First run
 
 On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/event-marketing-manager-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
+`.crew/event-marketing-manager-agent.md`, or detects what it can from your project and asks at most 3 short questions with suggested
 defaults. It looks for past events, print specs and a QR short-link registry, then asks who signs off on wording. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
 variable names.
 
@@ -122,9 +144,13 @@ variable names.
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers or quotes.
+- Never invent facts, numbers or quotes. A rate is a rule of thumb until the founder has their own.
+- Order food for the people expected, not for the sign-ups.
+- A printed link cannot be changed. Every code points to a short link the founder controls and that link is never reused.
+- Collect only what the event needs, say why, keep it in one place and delete it on a set date.
+- Ask for photo and video consent at registration and at the door. Mark people who said no.
+- No partner, speaker or sponsor in public before a written yes.
+- Keep the approved look from round to round. A new style needs an explicit ask.
 
 </details>
 
@@ -272,9 +298,9 @@ skills/event-marketing-manager-agent/SKILL.md  the workflow (Agent Skills format
 AGENTS.md                         the same workflow for other agents
 skills/event-marketing-manager-agent/references/   kit checklist, RSVP and data, run-of-show to deck
 skills/event-marketing-manager-agent/scripts/qr_registry.py   permanent short links for printed QR codes
+skills/event-marketing-manager-agent/scripts/countdown.py     dated plan and the go or cancel check
 tests/                            plain-assert tests (python3 tests/run_all.py)
 skills/event-marketing-manager-agent/references/   kit checklist, RSVP and data, run-of-show to deck
-skills/event-marketing-manager-agent/scripts/qr_registry.py   permanent short links for printed QR codes
 tests/                            plain-assert tests (python3 tests/run_all.py)
 tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/plugin.json        plugin manifest
