@@ -1,6 +1,6 @@
 {
   "description": "Event Marketing Manager Agent: a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It runs the marketing for an in-person event from invite to follow-up, then reuses the kit for the next city. Apache-2.0.",
-  "homepage": "https://bhaweshtibrewal.github.io/xtarvrse-skills/event-marketing-manager-agent/",
+  "homepage": "https://bhaweshtibrewal.com/ai-agents/event-marketing-manager-agent/",
   "topics": [
     "event-marketing",
     "events",
