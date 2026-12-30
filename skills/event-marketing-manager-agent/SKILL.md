@@ -1,13 +1,13 @@
 ---
 name: event-marketing-manager-agent
 description: >-
-  Runs the marketing for an in-person event from invite to follow-up, then reuses the kit for the next city. Use it to plan a print set, an RSVP page, a one-pager, a stage deck from a run-of-show sheet, permanent QR links and a post-event brief.
+  Use when an event is coming and you need the marketing kit: an invite flyer, an RSVP page, a one-pager, a stage deck updated from a run-of-show sheet, the post-event highlight brief and the thank-you note. Also for reusing last event's kit in the next city and for checking every QR code before it goes to the printer. Keeps a registry of short links so a printed code stays valid, refuses a link to a page that is not live and never hands out a retired link twice. Not for the launch of a product (use launch-planner-agent) or for editing event footage (use event-highlight-editor-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/event-marketing-manager-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Event Marketing Manager Agent
@@ -165,8 +165,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `event-marketing-manager-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/event-marketing-manager-agent and opens a pull request that adds the
-  text to `skills/event-marketing-manager-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/event-marketing-manager-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 

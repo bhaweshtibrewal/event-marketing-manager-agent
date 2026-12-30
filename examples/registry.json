@@ -1,0 +1,9 @@
+{
+  "slugs": {
+    "pune-invite": {
+      "placement": "flyer",
+      "status": "retired",
+      "target": "https://example.org/rsvp"
+    }
+  }
+}

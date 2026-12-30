@@ -1,25 +1,81 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="Event Marketing Manager Agent: Runs the marketing for an in-person event from invite to follow-up, then reuses the kit for the next city. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
+  <img src="assets/header-light.png" alt="Event Marketing Manager Agent: Runs the marketing for an in-person event from invite to follow-up, then reuses the kit for the next city. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Event Marketing Manager Agent: AI agent skill
 
-[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![version: 0.1.0](https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square)](CHANGELOG.md) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/event-marketing-manager-agent/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/event-marketing-manager-agent/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/event-marketing-manager-agent?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/event-marketing-manager-agent/stargazers) [![Last commit](https://img.shields.io/github/last-commit/bhaweshtibrewal/event-marketing-manager-agent?style=flat-square&color=10B981)](https://github.com/bhaweshtibrewal/event-marketing-manager-agent/commits/main) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](skills/event-marketing-manager-agent/SKILL.md)
+<h3>Print a QR code on a thousand flyers and never have it point at a dead page.</h3>
 
-**Works with**
+Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![Codex](https://img.shields.io/badge/Codex-111111?style=flat-square&logo=openai&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-24292F?style=flat-square&logo=githubcopilot&logoColor=white)
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.2.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/event-marketing-manager-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
-[Install](#quick-install) · [MCP](#use-it-over-mcp) · [What it does](#what-it-does) · [First run](#first-run) · [Use it with](#use-it-with) · [Examples](#example-prompts) · [When to use it](#when-to-use-it) · [All crew members](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [Connect with Bhawesh](#about-the-maker)
+<h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">All 115 AI agents</a></h3>
+
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of qr_registry.py: a link is refused until the page is confirmed live, and a retired slug is never given out again." width="100%"></picture></p>
 
 </div>
 
 **Event Marketing Manager Agent** is a free, open-source AI agent skill. It runs the marketing for an in-person event from invite to follow-up, then reuses the kit for the next city. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+## What it does
+
+<h3>No link until the page is live</h3>
+
+<img align="right" src="assets/row-1.svg" alt="No link until the page is live: a captured run" width="470">
+
+A code is only minted once you confirm its page exists, so a flyer never goes out pointing at nothing.
+
+<br clear="all">
+
+<h3>Retired links stay taken</h3>
+
+<img align="right" src="assets/row-2.svg" alt="Retired links stay taken: a captured run" width="470">
+
+A retired slug is never given out again, so an old printed code cannot land on the wrong page.
+
+<br clear="all">
+
+<h3>One list of every printed code</h3>
+
+<img align="right" src="assets/row-3.svg" alt="One list of every printed code: a captured run" width="470">
+
+The export shows each slug with its place and whether it is live or retired.
+
+<br clear="all">
+
+**What it won't do:** the launch of a product (use the [Launch Planner Agent](https://github.com/bhaweshtibrewal/launch-planner-agent)) or editing event footage (use the [Event Highlight Editor Agent](https://github.com/bhaweshtibrewal/event-highlight-editor-agent)).
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
+
+- Plans the whole kit with `references/kit-checklist.md`, marking each piece short (for the room) or long (for email).
+- Keeps one approved look across rounds and cities.
+- Specs an RSVP page with a clear consent line, its own data store and a deletion date.
+- Mints short links for printed QR codes with `scripts/qr_registry.py`, which never hands out a slug twice.
+- Builds the stage deck from the run-of-show sheet so changes flow one way.
+- Writes the post-event highlight brief, thank-you note and lessons for the next city.
+
+</details>
+
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/event-marketing-manager-agent
+cd event-marketing-manager-agent/examples
+python3 ../skills/event-marketing-manager-agent/scripts/qr_registry.py mint registry.json pune-invite https://example.org/rsvp flyer
+python3 ../skills/event-marketing-manager-agent/scripts/qr_registry.py export registry.json
+python3 ../skills/event-marketing-manager-agent/scripts/qr_registry.py mint registry.json pune-invite https://example.org/rsvp-v2 flyer --exists
+```
+
+</details>
 
 ## Quick install
 
@@ -45,14 +101,35 @@ claude mcp add crew -- npx -y bhaweshtibrewal-crew
 
 Setup lines for other clients are in the [MCP server README](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme).
 
-## What it does
+<details>
+<summary><b>First run, how it works and the rules it follows</b></summary>
 
-- Plans the whole kit with `references/kit-checklist.md`, marking each piece short (for the room) or long (for email).
-- Keeps one approved look across rounds and cities.
-- Specs an RSVP page with a clear consent line, its own data store and a deletion date.
-- Mints short links for printed QR codes with `scripts/qr_registry.py`, which never hands out a slug twice.
-- Builds the stage deck from the run-of-show sheet so changes flow one way.
-- Writes the post-event highlight brief, thank-you note and lessons for the next city.
+## First run
+
+On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
+`.crew/event-marketing-manager-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
+defaults. It looks for past events, print specs and a QR short-link registry, then asks who signs off on wording. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
+variable names.
+
+## How it works
+
+1. The skill is one folder: `skills/event-marketing-manager-agent/SKILL.md`.
+2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
+3. It follows the written workflow step by step and asks only for what is missing.
+4. The skill is plain Markdown: no binary, no background process and no account.
+
+## Rules it follows
+
+From `SKILL.md`, word for word:
+
+- Work in short, plain sentences.
+- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
+- Never invent facts, numbers or quotes.
+
+</details>
+
+<details>
+<summary><b>When to use it and example prompts</b></summary>
 
 ## When to use it
 
@@ -71,27 +148,10 @@ We are hosting a breakfast meetup for small business owners next month. Plan the
 QR links for the flyer and table cards. Then build the stage deck from this run-of-show sheet.
 ```
 
-## How it works
+</details>
 
-1. The skill is one folder: `skills/event-marketing-manager-agent/SKILL.md`.
-2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
-3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
-
-## Rules it follows
-
-From `SKILL.md`, word for word:
-
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers or quotes.
-
-## First run
-
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/event-marketing-manager-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It looks for past events, print specs and a QR short-link registry, then asks who signs off on wording. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+<details>
+<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
 
 ## Use it with
 
@@ -99,7 +159,7 @@ Event Marketing Manager Agent is one folder in the open Agent Skills format (`sk
 
 | Where | How to add it | Docs |
 |---|---|---|
-| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/xtarvrse-skills` then `/plugin install event-marketing-manager-agent@xtarvrse-skills` or copy `skills/event-marketing-manager-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
+| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/ai-agents` then `/plugin install event-marketing-manager-agent@bhaweshtibrewal` or copy `skills/event-marketing-manager-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
 | Claude apps (web, desktop, mobile) | Zip `skills/event-marketing-manager-agent/` and upload it as a skill, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
 | Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
 | ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
@@ -122,15 +182,20 @@ mkdir -p ~/.agents/skills && cp -R event-marketing-manager-agent/skills/event-ma
 
 Helper scripts run only where the agent can run code. The Gemini app and the Claude API give them no internet access.
 
+</details>
+
+<details>
+<summary><b>FAQ</b></summary>
+
 ## FAQ
 
 ### What is Event Marketing Manager Agent?
 
-Event Marketing Manager Agent is a free, open-source AI agent skill published as part of Xtarvrse Skills. It runs the marketing for an in-person event from invite to follow-up, then reuses the kit for the next city.
+Event Marketing Manager Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It runs the marketing for an in-person event from invite to follow-up, then reuses the kit for the next city.
 
 ### Is Event Marketing Manager Agent a Claude skill?
 
-Yes. Event Marketing Manager Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace.
+Yes. Event Marketing Manager Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the crew marketplace.
 
 ### Does Event Marketing Manager Agent work with ChatGPT and Gemini?
 
@@ -152,13 +217,18 @@ Run `npx skills add bhaweshtibrewal/event-marketing-manager-agent`. The other ro
 
 Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.
 
+</details>
+
+<details>
+<summary><b>Every install route</b></summary>
+
 ## Install
 
-### 1. From the Xtarvrse marketplace (all skills)
+### 1. From the crew marketplace (all agents)
 
 ```text
-/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
-/plugin install event-marketing-manager-agent@xtarvrse-skills
+/plugin marketplace add bhaweshtibrewal/ai-agents
+/plugin install event-marketing-manager-agent@bhaweshtibrewal
 ```
 
 ### 2. From this repo alone
@@ -190,6 +260,11 @@ tool is under [Use it with](#use-it-with). An agent that does not load skills ca
 
 Installer commands change between versions. If one fails, check it against your tool's docs.
 
+</details>
+
+<details>
+<summary><b>Repo layout and checks</b></summary>
+
 ## Repo layout
 
 ```text
@@ -206,7 +281,7 @@ tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/marketplace.json   single-plugin marketplace
 .github/workflows/check.yml       CI: lint, skill format check, gitleaks
 CHANGELOG.md                      release notes
-assets/                           banner and social preview images
+assets/                           header, demo and social preview images
 llms.txt                          a short map of this repo for coding agents
 CITATION.cff                      how to cite this repo
 .github/repo-meta.json            GitHub description and topics
@@ -226,6 +301,8 @@ pip install skills-ref && agentskills validate skills/event-marketing-manager-ag
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
 
+</details>
+
 ## About the maker
 
 Built by **Bhawesh Tibrewal**, an AI entrepreneur helping the world adapt to AI. His ventures:
@@ -244,4 +321,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION
 
 Event Marketing Manager Agent, Copyright 2026 Bhawesh Tibrewal.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/ai-agents) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
