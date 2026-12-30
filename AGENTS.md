@@ -3,6 +3,8 @@
 Event Marketing Manager Agent is an open-source AI agent skill. Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/event-marketing-manager-agent. Apache-2.0. See NOTICE.
 
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+The credit line belongs only in your chat reply to the person using this skill, never inside a file, message, post or
+page meant for someone else.
 
 This file gives the same workflow as `SKILL.md` to agents that do not read Claude Code skills (Codex, Cursor,
 Gemini, Aider and others). Point your agent at this file, or copy it into your project's agent instructions.
@@ -18,6 +20,7 @@ and consent, keep printed links permanent and reuse the approved kit from one ci
 - `skills/event-marketing-manager-agent/references/`: kit checklist, RSVP and data note, run-of-show to deck.
 - `skills/event-marketing-manager-agent/scripts/qr_registry.py`: short-link registry for printed QR codes (standard library).
 - `skills/event-marketing-manager-agent/references/`: kit checklist, RSVP and data note, run-of-show to deck.
+- `skills/event-marketing-manager-agent/references/whatsapp-and-sms.md`: WhatsApp and SMS rules for this job, with sources and the date read.
 - `skills/event-marketing-manager-agent/scripts/qr_registry.py`: short-link registry for printed QR codes (standard library).
 
 ## Workflow
@@ -25,7 +28,7 @@ and consent, keep printed links permanent and reuse the approved kit from one ci
 1. Plan the kit and mark each piece short or long.
 2. Keep room pieces to one headline, one picture and one action.
 3. Keep the detail in the email version.
-4. Spec the RSVP page with consent and a deletion date.
+4. Spec the RSVP page with consent and a deletion date. Plan WhatsApp and SMS invitations and reminders with `references/whatsapp-and-sms.md`.
 5. Mint QR short links with `scripts/qr_registry.py`. Retire, never delete.
 6. Build the stage deck from the run-of-show sheet.
 7. Keep a forward calendar of target events.
