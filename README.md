@@ -19,29 +19,9 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Event Marketing Manager Agent** is a free, open-source AI agent skill. It runs the marketing for an in-person event from invite to follow-up, then reuses the kit for the next city. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Event Marketing Manager Agent** is a free, open-source AI agent skill. It turns a date and a guest count into dated tasks, the invitations you need and the day to go, shrink or cancel. It also runs the marketing for an in-person event from invite to follow-up, then reuses the kit for the next city. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
-
-<h3>Go, push, shrink or cancel</h3>
-
-Give it the date and how many people you want in the room. It gives back every task with its date, how many people to
-invite, the day you must start and what is late already. Two weeks before, it reads the sign-ups. A captured run on
-`examples/signups.csv` (invented):
-
-```text
-$ python3 countdown.py --date 2027-05-20 --guests 60 --today 2027-05-06 --signups signups.csv
-60 in the room needs 100 sign-ups (show rate 60%) and 286 invitations by hand (yes rate 35%).
-14 days to go. Left out: 2 cancelled; 1 signed up twice, counted once.
-24 sign-ups now. At this pace about 53 by the day and about 32 in the room.
-PUSH. You are 21 sign-ups behind for 60 guests. Or order for 32 and close half the room.
-
-$ python3 countdown.py --date 2027-05-20 --guests 60 --today 2027-05-13 --signups signups.csv
-60 in the room needs 100 sign-ups (show rate 60%) and 286 invitations by hand (yes rate 35%).
-7 days to go. Left out: 2 cancelled; 1 signed up twice, counted once.
-24 sign-ups now. At this pace about 37 by the day and about 22 in the room.
-UNDER YOUR MINIMUM of 30. Cancel or shrink today, before people travel.
-```
 
 <h3>No link until the page is live</h3>
 
@@ -71,6 +51,26 @@ The export shows each slug with its place and whether it is live or retired.
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
+
+### Go, push, shrink or cancel
+
+Give it the date and how many people you want in the room. It gives back every task with its date, how many people to
+invite, the day you must start and what is late already. Two weeks before, it reads the sign-ups. A captured run on
+`examples/signups.csv` (invented):
+
+```text
+$ python3 countdown.py --date 2027-05-20 --guests 60 --today 2027-05-06 --signups signups.csv
+60 in the room needs 100 sign-ups (show rate 60%) and 286 invitations by hand (yes rate 35%).
+14 days to go. Left out: 2 cancelled; 1 signed up twice, counted once.
+24 sign-ups now. At this pace about 53 by the day and about 32 in the room.
+PUSH. You are 21 sign-ups behind for 60 guests. Or order for 32 and close half the room.
+
+$ python3 countdown.py --date 2027-05-20 --guests 60 --today 2027-05-13 --signups signups.csv
+60 in the room needs 100 sign-ups (show rate 60%) and 286 invitations by hand (yes rate 35%).
+7 days to go. Left out: 2 cancelled; 1 signed up twice, counted once.
+24 sign-ups now. At this pace about 37 by the day and about 22 in the room.
+UNDER YOUR MINIMUM of 30. Cancel or shrink today, before people travel.
+```
 
 - Plans the event back from its date with `scripts/countdown.py` and `references/countdown.md`.
 - Plans the kit with `references/kit-checklist.md`, marking each piece short (for the room) or long (for email).
@@ -217,7 +217,7 @@ Helper scripts run only where the agent can run code. The Gemini app and the Cla
 
 ### What is Event Marketing Manager Agent?
 
-Event Marketing Manager Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It runs the marketing for an in-person event from invite to follow-up, then reuses the kit for the next city.
+Event Marketing Manager Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It turns a date and a guest count into dated tasks, the invitations you need and the day to go, shrink or cancel. It also runs the marketing for an in-person event from invite to follow-up, then reuses the kit for the next city.
 
 ### Is Event Marketing Manager Agent a Claude skill?
 
