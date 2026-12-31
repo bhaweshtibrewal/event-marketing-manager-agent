@@ -1,6 +1,6 @@
 # Event Marketing Manager Agent
 
-> Event Marketing Manager Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It runs the marketing for an in-person event from invite to follow-up, then reuses the kit for the next city. Free under Apache-2.0.
+> Event Marketing Manager Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Give the date and the guest count. Get every task and the day to go, shrink or cancel. Includes a script that turns the date and guest count into dated tasks and reads the sign-ups so far. Keeps a registry of short links so a printed code stays valid and a retired link is never handed out twice. Free under Apache-2.0.
 
 Event Marketing Manager Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/event-marketing-manager-agent. Apache-2.0. See NOTICE.
