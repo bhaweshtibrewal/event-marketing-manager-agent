@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Event Marketing Manager Agent: Runs the marketing for an in-person event from invite to follow-up, then reuses the kit for the next city. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Event Marketing Manager Agent: Give the date and the guest count. Get every task and the day to go, shrink or cancel. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Event Marketing Manager Agent: AI agent skill
 
-<h3>Print a QR code on a thousand flyers and never have it point at a dead page.</h3>
+<h3>Give the date and the guest count. Get every task and the day to go, shrink or cancel.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of qr_registry.py: a link is refused until the page is confirmed live, and a retired slug is never given out again." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of countdown.py on invented sign-ups: two weeks before it says push, one week before it says cancel or shrink." width="100%"></picture></p>
 
 </div>
 
@@ -23,9 +23,17 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
+<h3>What is late already</h3>
+
+<img align="right" src="assets/row-1.svg" alt="What is late already: a captured run" width="470">
+
+Every task gets its date, counted back from the day. The ones you should have done come first.
+
+<br clear="all">
+
 <h3>No link until the page is live</h3>
 
-<img align="right" src="assets/row-1.svg" alt="No link until the page is live: a captured run" width="470">
+<img align="right" src="assets/row-2.svg" alt="No link until the page is live: a captured run" width="470">
 
 A code is only minted once you confirm its page exists, so a flyer never goes out pointing at nothing.
 
@@ -33,17 +41,9 @@ A code is only minted once you confirm its page exists, so a flyer never goes ou
 
 <h3>Retired links stay taken</h3>
 
-<img align="right" src="assets/row-2.svg" alt="Retired links stay taken: a captured run" width="470">
+<img align="right" src="assets/row-3.svg" alt="Retired links stay taken: a captured run" width="470">
 
 A retired slug is never given out again, so an old printed code cannot land on the wrong page.
-
-<br clear="all">
-
-<h3>One list of every printed code</h3>
-
-<img align="right" src="assets/row-3.svg" alt="One list of every printed code: a captured run" width="470">
-
-The export shows each slug with its place and whether it is live or retired.
 
 <br clear="all">
 
@@ -92,8 +92,9 @@ wrapped. To repeat them:
 git clone https://github.com/bhaweshtibrewal/event-marketing-manager-agent
 cd event-marketing-manager-agent/examples
 python3 ../skills/event-marketing-manager-agent/scripts/countdown.py --date 2027-05-20 --guests 60 --today 2027-05-06 --signups signups.csv
+python3 ../skills/event-marketing-manager-agent/scripts/countdown.py --date 2027-05-20 --guests 60 --today 2027-05-13 --signups signups.csv
+python3 ../skills/event-marketing-manager-agent/scripts/countdown.py --date 2027-05-20 --guests 60 --today 2027-04-02 | grep -E "Start by|LATE"
 python3 ../skills/event-marketing-manager-agent/scripts/qr_registry.py mint registry.json pune-invite https://example.org/rsvp flyer
-python3 ../skills/event-marketing-manager-agent/scripts/qr_registry.py export registry.json
 python3 ../skills/event-marketing-manager-agent/scripts/qr_registry.py mint registry.json pune-invite https://example.org/rsvp-v2 flyer --exists
 ```
 
