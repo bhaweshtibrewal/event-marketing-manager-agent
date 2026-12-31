@@ -2,6 +2,12 @@
 
 All notable changes to Event Marketing Manager Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+- The page has a new title: "Event Marketing Manager: plan your event down to the last thank you". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.0
 
 - New `scripts/countdown.py`: from a date and a guest count to dated tasks, the invitations needed, the day they must start, what is late already and the sign-ups that mean go or cancel. It reads a sign-up file and writes a calendar file when asked.
