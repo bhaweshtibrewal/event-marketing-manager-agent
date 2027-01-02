@@ -76,3 +76,24 @@ def test_shown_runs_are_real():
     for day in ("2027-05-06", "2027-05-13"):
         out = run(*BASE, "--today", day, "--signups", ex).stdout.strip()
         assert out in text and out in (ROOT / "README.md").read_text(encoding="utf-8"), day
+
+
+# Found in the script sweep of 2 January 2027. Each of these failed before v0.5.3.
+def test_a_calendar_file_is_never_left_out_without_a_word():
+    with tempfile.TemporaryDirectory() as tmp:
+        pathlib.Path(tmp, "s.csv").write_text("date\n2027-05-01\n")
+        r = run(*BASE, "--today", "2027-05-06", "--signups", "s.csv", "--ics", "t.ics", cwd=tmp)
+        assert r.returncode == 2 and "--ics" in r.stderr and not pathlib.Path(tmp, "t.ics").exists()
+
+
+def test_start_by_is_never_past_and_is_the_day_in_the_list():
+    r = run("--date", "2027-05-20", "--guests", "10", "--today", "2027-05-05").stdout
+    assert "Start today." in r and "Start by" not in r, r
+    r = run("--date", "2027-05-22", "--guests", "10", "--today", "2027-03-05").stdout
+    assert "Start by 30 Apr." in r and "Fri 30 Apr  Invite by hand" in r, r
+
+
+def test_a_status_that_may_be_a_no_is_named():
+    r = signups("date,status\n2027-05-01,going\n2027-05-01,Declined\n2027-05-02,waitlist\n2027-05-02,Waitlist\n")
+    assert "4 sign-ups now" in r.stdout and "Counted as coming: declined 1, waitlist 2." in r.stdout, r.stdout
+    assert "Counted as coming" not in signups("date,status\n2027-05-01,Yes\n2027-05-01,\n2027-05-01,cancelled\n").stdout

@@ -2,6 +2,16 @@
 
 All notable changes to Event Marketing Manager Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.3
+
+- Fixed: `qr_registry.py export` on a file that does not exist gave an empty list as if there were no codes. It says so now. So do `retire`
+  and `retarget`. The first code in a new file says that a new registry was started, so a typing mistake in the name is seen.
+- Fixed: a place of two words without quotes was cut to its first word.
+- Fixed: a broken registry file ended in a crash. It gives one line now and the file stays as it is. Saving can no longer leave half a file.
+- Fixed: `countdown.py --signups` with `--ics` wrote no calendar file and did not say so.
+- Fixed: "Start by" could be a day that is already over. It also differed from the day in the list when that was moved from a weekend.
+- New line: a status that may mean no, such as "declined" and "waitlist", is named with its number. Before, it counted as coming without a word.
+
 ## v0.5.2
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

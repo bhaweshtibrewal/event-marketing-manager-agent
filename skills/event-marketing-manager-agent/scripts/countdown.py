@@ -24,6 +24,7 @@ import pathlib
 import sys
 
 DAY = dt.timedelta(days=1)
+COMING = {"", "yes", "y", "going", "coming", "confirmed", "registered", "approved", "accepted", "attending", "ok", "paid", "active"}
 BACK = chr(92)
 
 
@@ -86,7 +87,7 @@ def read_signups(path, today):
             names = {(n or "").strip().lower(): n for n in reader.fieldnames or []}
             if "date" not in names:
                 raise BadInput("the sign-up file needs a column named date")
-            people, cancelled, twice, later = {}, set(), 0, 0
+            people, cancelled, twice, later, said = {}, set(), 0, 0, {}
             for i, row in enumerate(reader, 2):
                 raw = (row[names["date"]] or "").strip()
                 if not any((v or "").strip() for v in row.values() if isinstance(v, str)):
@@ -102,13 +103,15 @@ def read_signups(path, today):
                 key = key or f"row {i}"
                 twice += key in people
                 people[key] = day
-                if "status" in names and (row[names["status"]] or "").strip().lower().startswith("cancel"):
+                said[key] = (row[names["status"]] or "").strip().lower() if "status" in names else ""
+                if said[key].startswith("cancel"):
                     cancelled.add(key)
                 else:
                     cancelled.discard(key)
     except (OSError, UnicodeDecodeError, csv.Error) as e:
         raise BadInput(f"cannot read the sign-up file: {getattr(e, 'strerror', None) or 'not a plain UTF-8 CSV'}") from None
-    return len(people) - len(cancelled), len(cancelled), twice, later
+    unsure = [s for k, s in said.items() if k not in cancelled and s not in COMING]
+    return len(people) - len(cancelled), len(cancelled), twice, later, {s: unsure.count(s) for s in sorted(set(unsure))}
 
 
 def share_in(days_left, curve, first_send=28):
@@ -197,10 +200,15 @@ def main(argv=None):
         if a.signups:
             if left < 0:
                 raise BadInput("the event is over on --today, count who came instead")
-            count, cancelled, twice, later = read_signups(a.signups, today)
+            if a.ics:
+                raise BadInput("--ics writes the plan. Run it without --signups")
+            count, cancelled, twice, later, unsure = read_signups(a.signups, today)
             note = [f"{n} {what}" for n, what in ((cancelled, "cancelled"), (twice, "signed up twice, counted once"),
                                                   (later, "dated after today, left out")) if n]
             print(f"{left} days to go." + (" Left out: " + "; ".join(note) + "." if note else ""))
+            if unsure:
+                print("Counted as coming: " + ", ".join(f"{s} {n}" for s, n in unsure.items())
+                      + ". If one of these means no, take those rows out of the file and run it again.")
             code, text = verdict(count, left, a.guests, minimum, a.show, curve, first)
             print(text)
             return code
@@ -211,8 +219,9 @@ def main(argv=None):
                   f"under {math.ceil(round(minimum / a.show * share_in(d, curve, first), 6))} is below your minimum of {minimum}.")
         working = math.ceil(invitations / a.per_day)
         have = sum((today + n * DAY).weekday() < 5 for n in range(max(0, left - 7)))
+        start = next(day for day, before, task, *_ in rows if before == first and task.startswith("Invite"))
         print(f"At {a.per_day} a day the invitations take {working} working days. "
-              + (f"Start by {event - first * DAY:%d %b}." if have >= working else
+              + (("Start today." if start <= today else f"Start by {start:%d %b}.") if have >= working else
                  f"You have {have} before the last week. Ask three people to bring ten each, or plan for fewer guests."))
         print()
         for day, _, task, why, is_late in rows:

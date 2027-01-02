@@ -10,6 +10,7 @@
 """
 import csv
 import json
+import os
 import pathlib
 import re
 import sys
@@ -19,11 +20,21 @@ SLUG = re.compile(r"[^a-z0-9]+")
 
 def load(path):
     p = pathlib.Path(path)
-    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"slugs": {}}
+    if not p.exists():
+        return {"slugs": {}}
+    try:
+        reg = json.loads(p.read_text(encoding="utf-8-sig"))
+    except ValueError:
+        reg = None
+    if not isinstance(reg, dict) or not isinstance(reg.get("slugs"), dict):
+        raise ValueError(f"{path} is no registry. It was left as it is")
+    return reg
 
 
 def save(path, reg):
-    pathlib.Path(path).write_text(json.dumps(reg, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    new = pathlib.Path(f"{path}.new")    # written beside it first, so a stop half way never breaks the registry
+    new.write_text(json.dumps(reg, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    os.replace(new, path)
 
 
 def check_url(url):
@@ -60,11 +71,23 @@ def main(argv):
         print(__doc__)
         return 2
     cmd, path = argv[0], argv[1]
-    reg = load(path)
     try:
-        if cmd == "mint" and len(argv) >= 5:
-            print(mint(reg, argv[2], argv[3], argv[4], "--exists" in argv))
-        elif cmd == "retire" and len(argv) == 3:
+        reg, there = load(path), pathlib.Path(path).exists()
+        if cmd != "mint" and not there:
+            raise ValueError(f"{path} does not exist. Is the name right?")
+        if cmd in ("retire", "retarget") and len(argv) > 2 and argv[2] not in reg["slugs"]:
+            raise ValueError(f"no slug called {argv[2]}")
+        given = [x for x in argv[2:] if x != "--exists"]
+        if cmd == "mint" and len(given) > 3:
+            raise ValueError("a place of more than one word needs quotes: \"front door\"")
+        if cmd == "mint" and len(given) == 3:
+            slug = mint(reg, *given, "--exists" in argv)
+            save(path, reg)
+            print(slug)
+            if not there:
+                print(f"qr_registry: started a new registry in {path}", file=sys.stderr)
+            return 0
+        if cmd == "retire" and len(argv) == 3:
             retire(reg, argv[2])
         elif cmd == "retarget" and len(argv) == 4:
             retarget(reg, argv[2], argv[3])
@@ -77,10 +100,10 @@ def main(argv):
         else:
             print(__doc__)
             return 2
-    except (ValueError, KeyError) as e:
+        save(path, reg)
+    except (ValueError, KeyError, OSError) as e:
         print(f"qr_registry: {e}", file=sys.stderr)
         return 1
-    save(path, reg)
     return 0
 
 
